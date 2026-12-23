@@ -292,7 +292,9 @@ class WSClient:
         await async_setup_component(self.hacs.hass, "websocket_api", {})
         await self.hacs.hass.http.start()
         async_register_websocket_commands(self.hacs.hass)
-        self.client = await self.hacs.session.ws_connect("http://localhost:8123/api/websocket")
+        self.client = await self.hacs.session.ws_connect(
+            "http://localhost:8123/api/websocket"
+        )
         auth_response = await self.client.receive_json()
         assert auth_response["type"] == "auth_required"
         await self.client.send_json({"type": "auth", "access_token": self.token})
@@ -308,7 +310,9 @@ class WSClient:
     async def receive_json(self) -> dict[str, Any]:
         return await self.client.receive_json()
 
-    async def send_and_receive_json(self, type: str, payload: dict[str, Any]) -> dict[str, Any]:
+    async def send_and_receive_json(
+        self, type: str, payload: dict[str, Any]
+    ) -> dict[str, Any]:
         await self.send_json(type=type, payload=payload)
         return await self.client.receive_json()
 
